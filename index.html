@@ -1,284 +1,182 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parwez Khan | Tech-Alchemist</title>
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parwez Khan</title>
+  <meta name="description" content="Parwez Khan — AI/ML, Data Engineering & AWS Cloud. An enchanted 3D portfolio." />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#00ff95', // Doomsday Green
-                        background: '#020b08',
-                        card: 'rgba(5, 15, 12, 0.95)',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Orbitron', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { background-color: #020b08; color: #f1f5f9; margin: 0; overflow-x: hidden; cursor: none; }
-        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
-        
-        .cursor-follower {
-            position: fixed; width: 20px; height: 20px; background: #00ff95;
-            border-radius: 50%; pointer-events: none; z-index: 999;
-            mix-blend-mode: screen; box-shadow: 0 0 15px #00ff95;
-        }
-
-        .glass-nav { background: rgba(2, 11, 8, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 255, 149, 0.1); }
-        
-        .cyber-card { 
-            /* Border removed as requested for standard cards */
-            border: none; 
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            background: rgba(5, 15, 12, 0.85);
-        }
-        .cyber-card:hover { 
-            border: 1px solid #00ff95; /* Add border only on hover */
-            transform: translateY(-10px);
-            box-shadow: 0 0 40px rgba(0, 255, 149, 0.1);
-        }
-
-        /* Certificate Carousel Styling and Background Animation */
-        #cert-carousel { position: relative; height: 100%; width: 100%; overflow: hidden; border: none; } /* Border removed from carousel container */
-        .cert-carousel-item { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            object-fit: contain; opacity: 0; /* Changed from sliding to fading */
-            transition: opacity 1.5s ease-in-out; /* Slow cross-fade */
-            z-index: 1;
-        }
-        .cert-carousel-item.active { opacity: 1; z-index: 2; }
-        
-        /* The border-l-4 on this particular class in HTML was also removed */
-        
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #020b08; }
-        ::-webkit-scrollbar-thumb { background: #00ff95; }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="loader"><div class="orb"></div><p>&hellip;</p></div>
 
-    <div class="cursor-follower"></div>
-    <div id="canvas-container"></div>
+  
+  <!-- Floating tabs -->
+  <nav id="tabs" aria-label="Primary">
+    <a class="tab" href="#hero" data-sec="hero">Home</a>
+    <a class="tab" href="#skills" data-sec="skills">Skills</a>
+    <a class="tab" href="#journey" data-sec="journey">Internships</a>
+    <a class="tab" href="#projects" data-sec="projects">Projects</a>
+    <a class="tab" href="#certificates" data-sec="certificates">Credentials</a>
+    <a class="tab" href="#contact" data-sec="contact">Contact</a>
+    <button class="tab cast" id="cast-btn" type="button">&#10022; Cast</button>
+  </nav>
 
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
-        <nav class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between font-mono">
-            <a href="#" class="text-xl font-bold tracking-tighter text-white">PARWEZ<span class="text-primary">_</span>KHAN</a>
-            <div class="hidden md:flex items-center gap-10">
-                <a href="#projects" class="text-[10px] uppercase hover:text-primary transition-all tracking-[0.3em] font-bold">Code</a>
-                <a href="#certificates" class="text-[10px] uppercase hover:text-primary transition-all tracking-[0.3em] font-bold">Credentials</a>
-                <a href="#contact" class="text-[10px] uppercase hover:text-primary transition-all tracking-[0.3em] font-bold">Signal</a>
-            </div>
-        </nav>
-    </header>
+  <!-- Side rails -->
+  <aside class="side left" aria-label="Social links">
+    <a id="side-gh" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a id="side-li" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+     <a id="side-codechef"
+   href="https://www.codechef.com/users/pk0816"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="CodeChef">
+  <img src="https://cdn.simpleicons.org/codechef" alt="" width="24" height="24">
+</a>
+    <a id="side-lc" href="https://leetcode.com/u/pkhan08/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+  <path d="M13.483 0a1.378 1.378 0 0 0-.998.423l-1.79 1.791a1.378 1.378 0 0 0 0 1.948l6.2 6.199-8.511 8.512a1.378 1.378 0 0 0 0 1.949l1.94 1.94a1.378 1.378 0 0 0 1.949 0l10.738-10.738a1.377 1.377 0 0 0 0-1.949l-8.53-8.529A1.378 1.378 0 0 0 13.483 0zm-7.38 8.46a1.377 1.377 0 0 0-.975.404l-4.723 4.723a1.377 1.377 0 0 0 0 1.948l6.583 6.584a1.377 1.377 0 0 0 1.949 0l1.94-1.941a1.377 1.377 0 0 0 0-1.948l-4.746-4.746 2.895-2.895a1.377 1.377 0 0 0-.974-2.353c-.343 0-.685.08-.949.224z" />
+</svg>
+    </a>
+    <a id="side-li" href="https://profile.indeed.com/?hl=en_IN&co=IN&from=gnav-homepage--homepage-frontend" target="_blank" rel="noopener noreferrer" aria-label="Indeed">
+      <svg viewBox="0 0 24 24"><path d="M11.566 21.5633v-8.762c.2553.0231.5009.0346.758.0346 1.2225 0 2.3739-.3206 3.3506-.8928v9.6182c0 .8219-.1957 1.4287-.5757 1.8338-.378.4033-.8808.6049-1.491.6049-.6007 0-1.0766-.2016-1.468-.6183-.3781-.4032-.5739-1.01-.5739-1.8184zM11.589.5659c2.5447-.8929 5.4424-.8449 7.6186.987.405.3687.8673.8334 1.0515 1.3806.2207.6913-.7695-.073-.9057-.167-.71-.4532-1.4182-.8334-2.2127-1.0946C12.8614.3873 8.8122 2.709 6.2945 6.315c-1.0516 1.5939-1.7367 3.2721-2.299 5.1174-.0614.2017-.1094.4647-.2207.6413-.1113.2036-.048-.5453-.048-.5702.0845-.7623.2438-1.4997.4414-2.237C5.3292 5.3375 7.897 2.0655 11.5891.5658zm4.9281 7.0587c0 1.6686-1.353 3.0224-3.0205 3.0224-1.6677 0-3.0186-1.3538-3.0186-3.0224 0-1.6687 1.351-3.0224 3.0186-3.0224 1.6676 0 3.0205 1.3518 3.0205 3.0224Z"/>
+    </a>
+    <a id="side-li" href="https://www.hackerrank.com/profile/pk08parwez" target="_blank" rel="noopener noreferrer" aria-label="HackerRank">
+      <svg viewBox="0 0 24 24"><path d="M0 0v24h24V0zm9.95 8.002h1.805c.061 0 .111.05.111.111v7.767c0 .061-.05.111-.11.111H9.95c-.061 0-.111-.05-.111-.11v-2.87H7.894v2.87c0 .06-.05.11-.11.11H5.976a.11.11 0 01-.1１-.１１V8.１１２c０-.０６.０５-.１１.１１-.１１h１.８０６c.０６１ ０ .１１.０５.１１.１１v２.８６９H９.８４v-２.８７c０-.０６.０５-.１１.１１-.１１zm２.９９９ ０h５.７７８c.０６１ ０ .１¹¹.05.¹¹¹₁₁v７．７６７a．₁₁．₁₁ ₀ ₀₁-．₁₁．₁₁₂h-５．７８a．₁₁．₁₁ ₀ ₀₁-．₁₁-．₁₁V8．₁₁¹c₀-．₀6．₀5-．₁¹．¹⁰-．¹¹z"/></svg>
+    </a>
+    <span class="line"></span>
+  </aside>
+  <aside class="side right" aria-label="E-mail">
+    <a id="side-mail" class="mail" href="#"></a>
+    <span class="line"></span>
+  </aside>
 
-    <section class="relative min-h-screen flex flex-col justify-center px-8 pt-20">
-        <div class="max-w-7xl mx-auto w-full">
-            <p class="animate-line font-mono text-primary text-[8px] mb-4 tracking-[0.8em] uppercase opacity-60">Professional Profile 
-            Open to Remote Work</p>
-            <h1 class="text-6xl md:text-6xl font-mono font-bold mb-6 tracking-tighter text-white leading-none">PARWEZ KHAN</h1>
-            <h2 class="animate-line text-3xl md:text-3xl font-mono text-white mb-8 leading-tight max-w-2xl">
-                <span class="text-primary italic">BCA Honours graduate specialized in AI/ML Development</span> & Cloud Computing. 
-            </h2>
-          
-        <!-- Locate your Hero Section (around line 118) and replace the button div with this: -->
-<div class="flex flex-wrap gap-6 font-mono">
-    <a href="#projects" class="px-12 py-4 bg-primary text-black text-[10px] font-bold tracking-[0.2em] hover:bg-white transition-all">PROJECTS</a>
-    <!-- Added Resume Button -->
-    <a href="https://github.com/pkhan0823/my-portfolio/blob/main/parwez%20R%20(1).pdf" target="_blank" class="px-12 py-4 border border-primary text-primary text-[10px] font-bold tracking-[0.2em] hover:bg-primary hover:text-black transition-all">RESUME</a>
-    <a href="mailto:pk08parwez@gmail.com" class="px-12 py-4 border border-primary/30 text-white text-[10px] font-bold tracking-[0.2em] hover:bg-primary/10 transition-all">CONTACT</a>
-</div>
-
-<!-- Locate your Footer/Contact Section (around line 178) and add the resume link above the icons: -->
-<div class="mb-10 space-y-4">
-    <!-- Quick Access Resume Link -->
-    <a href="https://github.com/pkhan0823/my-portfolio/blob/main/parwez%20R%20(1).pdf" download class="inline-block mt-4 font-mono text-[10px] text-slate-400 hover:text-primary border-b border-slate-800 hover:border-primary transition-all tracking-[0.3em] uppercase">Download_Full_Resume.pdf</a>
-</div>
+  <main>
+    <!-- HERO -->
+    <section id="hero" data-glow="40,170,135">
+      <div class="hero-inner" id="hero-inner">
+        <div class="kicker"><span class="dot"></span><span id="hero-kicker"></span></div>
+        <h1 class="hero-title" id="hero-title" aria-label="Parwez Khan"></h1>
+        <div class="hero-role"><span>&gt; </span><span id="role-text"></span><i class="caret"></i></div>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="cta">
+          <a class="btn" href="#projects">Projects</a>
+          <a class="btn ghost" id="resume-link" target="_blank" rel="noopener noreferrer">Download Resume</a>
+          <a class="btn ghost" href="#contact">Send Message</a>
         </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="scroll-hint">Scroll<span>&darr;</span></div>
     </section>
 
-    <section id="certificates" class="py-20 px-8">
-        <div class="max-w-5xl mx-auto overflow-hidden relative h-[600px] md:h-[700px]" style="border: none;"> 
-            <div id="cert-carousel">
-                 <img src="https://github.com/user-attachments/assets/648b427e-ac7b-4348-8f3d-0e9d00335779" class="cert-carousel-item active">
-                 <img src="https://github.com/user-attachments/assets/784f34bc-6fa0-4fec-b1a8-af9ca6c6f17b" class="cert-carousel-item active">
-                 <img src="https://github.com/user-attachments/assets/af3d7f87-45b2-4692-b0af-3c5b706fa29b" class="cert-carousel-item">
-                 <img src="https://github.com/user-attachments/assets/56e10795-0e65-4a7e-92d0-2ecdd535692c" class="cert-carousel-item">
-                 <img src="https://github.com/user-attachments/assets/d71505fb-7fff-4b8f-8d65-c85b5ceca912" class="cert-carousel-item">
-                 <img src="https://github.com/user-attachments/assets/b77fe4df-4005-4672-82b9-97c5d2abab15" class="cert-carousel-item">
-                 <img src="https://github.com/user-attachments/assets/76c2d967-f4a3-4d39-a2be-18aaad5e0a1e" class="cert-carousel-item">
-            </div>
+    <!-- SKILLS: spell wheel -->
+    <section id="skills" class="pin" data-glow="30,190,160">
+      <div class="pin-stick">
+        <div class="sec-head">
+          <div class="sec-kicker">01 Skills</div>
+          <h2 class="sec-title">Skills Experienced</h2>
         </div>
+        <div class="ring-scene"><div class="ring" id="ring"></div></div>
+        <div class="skill-info" id="skill-info">
+          <div class="si-count" id="si-count"></div>
+          <div class="si-name" id="si-name"></div>
+          <p class="si-desc" id="si-desc"></p>
+        </div>
+      </div>
     </section>
 
-    <section id="projects" class="py-40 px-8">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="animate-line font-mono text-3xl font-bold mb-20 text-white tracking-widest uppercase">Major_Repositories</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <a href="https://github.com/pkhan0823/data-engineering-challenge.git" target="_blank" class="cyber-card p-12 group">
-                    <i class="fas fa-database text-primary text-3xl mb-8 block"></i>
-                    <h3 class="animate-line font-mono text-xl font-bold mb-4 text-white uppercase">Data Engineering</h3>
-                    <p class="text-sm text-slate-500 font-light mb-8">B2B marketplace automation and high-scale data pipelines.</p>
-                    <span class="text-[9px] font-mono tracking-widest text-primary">01_GIT_SOURCE</span>
-                </a>
-
-                <a href="https://github.com/pkhan0823/python-AI.git" target="_blank" class="cyber-card p-12 group">
-                    <i class="fas fa-robot text-primary text-3xl mb-8 block"></i>
-                    <h3 class="animate-line font-mono text-xl font-bold mb-4 text-white uppercase">Python AI</h3>
-                    <p class="text-sm text-slate-500 font-light mb-8">Neural scripts, local LLM control, and automation agents.</p>
-                    <span class="text-[9px] font-mono tracking-widest text-primary">02_GIT_SOURCE</span>
-                </a>
-
-                <a href="https://github.com/pkhan0823/grand_indian_hospital_services" target="_blank" class="cyber-card p-12 group">
-                    <i class="fas fa-hospital text-primary text-3xl mb-8 block"></i>
-                    <h3 class="animate-line font-mono text-xl font-bold mb-4 text-white uppercase">Hospital Systems</h3>
-                    <p class="text-sm text-slate-500 font-light mb-8">Comprehensive healthcare service management and architecture.</p>
-                    <span class="text-[9px] font-mono tracking-widest text-primary">03_GIT_SOURCE</span>
-                </a>
-
-                <a href="https://github.com/pkhan0823/binance-guard-agent" target="_blank" class="cyber-card p-12 group">
-                    <i class="fas fa-shield-halved text-primary text-3xl mb-8 block"></i>
-                    <h3 class="animate-line font-mono text-xl font-bold mb-4 text-white uppercase">Binance Guard</h3>
-                    <p class="text-sm text-slate-500 font-light mb-8">Autonomous security agents for crypto asset protection.</p>
-                    <span class="text-[9px] font-mono tracking-widest text-primary">04_GIT_SOURCE</span>
-                </a>
-
-                <div class="cyber-card p-12 group border-primary">
-                    <i class="fas fa-ghost text-primary text-3xl mb-8 block"></i>
-                    <h3 class="animate-line font-mono text-xl font-bold mb-4 text-white uppercase">Unity Dev</h3>
-                    <p class="text-sm text-slate-500 font-light mb-8">Atmospheric 3D environments and cinematic experiences.</p>
-                    <span class="text-[9px] font-mono tracking-widest text-slate-600 uppercase">IN_DEVELOPMENT</span>
-                </div>
-            </div>
-        </div>
+    <!-- JOURNEY -->
+    <section id="journey" data-glow="35,150,120">
+      <div class="sec-head fc-wrap"><div class="fc">
+        <div class="sec-kicker">02 Internships</div>
+        <h2 class="sec-title">My Experiences</h2>
+      </div></div>
+      <div class="j-list" id="j-list"></div>
     </section>
 
-    <footer id="contact" class="py-40 px-8 text-center">
-        <h2 class="animate-line font-mono text-3xl font-bold mb-10 text-white tracking-tighter uppercase">Contact_Info</h2>
-        
-        <div class="mb-10 space-y-4">
-            <a href="tel:+918142134126" class="animate-line font-mono text-white text-xl md:text-2xl block hover:text-primary transition-colors">+91 8142134126</a>
-            <a href="mailto:pk08parwez@gmail.com" class="animate-line font-mono text-primary text-2xl md:text-3xl block hover:tracking-widest transition-all">pk08parwez@gmail.com</a>
-        </div>
-        
-        <div class="flex flex-wrap justify-center gap-8 md:gap-12 text-slate-500 max-w-4xl mx-auto">
-            <a href="https://github.com/pkhan0823" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fab fa-github fa-2x"></i><span class="block text-[8px] mt-2 font-mono">GITHUB</span></a>
-            <a href="https://www.linkedin.com/in/parwez-khan-b43a68373/" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fab fa-linkedin fa-2x"></i><span class="block text-[8px] mt-2 font-mono">LINKEDIN</span></a>
-            <a href="https://www.hackerrank.com/profile/pk08parwez" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fab fa-hackerrank fa-2x"></i><span class="block text-[8px] mt-2 font-mono">HACKERRANK</span></a>
-            <a href="https://leetcode.com/u/pkhan08/" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fas fa-code fa-2x"></i><span class="block text-[8px] mt-2 font-mono">LEETCODE</span></a>
-            <a href="https://profile.indeed.com/?hl=en_IN&co=IN&from=gnav-jobseeker-profile--profile-one-frontend" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fas fa-briefcase fa-2x"></i><span class="block text-[8px] mt-2 font-mono">INDEED</span></a>
-            <a href="https://us05web.zoom.us/myhome" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fas fa-video fa-2x"></i><span class="block text-[8px] mt-2 font-mono">ZOOM</span></a>
-            <a href="https://home.atlassian.com/o/773adc9d-5c79-4143-96c4-48ee0efc8d78/people/712020%3A5059a2dd-45d6-46ef-894e-204a893bfea6?cloudId=18d18b08-1497-497d-9449-5f79c49e9a65" target="_blank" class="hover:text-primary transition-all duration-500 hover:scale-110"><i class="fab fa-atlassian fa-2x"></i><span class="block text-[8px] mt-2 font-mono">ATLASSIAN</span></a>
-        </div>
+    <!-- PROJECTS: parchment coverflow -->
+    <section id="projects" class="pin" data-glow="50,190,140">
+      <div class="pin-stick">
+        <div class="sec-head">
+          <div class="sec-kicker">03 Projects</div>
+          <h2 class="sec-title">Featured Projects</h2>
+          </div>
+        <div class="cf" id="cf"></div>
+        <div class="cf-info" id="cf-info"></div>
+      </div>
+    </section>
 
-        
-        <p class="mt-20 font-mono text-[8px] text-slate-800 tracking-[1em]">© 2026 PARWEZ KHAN // SECURE_ACCESS_GRANTED</p>
-    </footer>
+    <!-- CERTIFICATES -->
+    <section id="certificates" data-glow="30,180,170">
+      <div class="sec-head fc-wrap"><div class="fc">
+        <div class="sec-kicker">04 Credentials</div>
+        <h2 class="sec-title">Certificates</h2>
+      </div></div>
+      <div class="fc-wrap cert-wrap"><div class="fc">
+        <div class="cert-stage" id="cert-stage"></div>
+        <div class="cert-dots" id="cert-dots"></div>
+      </div></div>
+    </section>
 
-    <script>
-        const cursor = document.querySelector('.cursor-follower');
-        window.addEventListener('mousemove', (e) => {
-            gsap.to(cursor, { x: e.clientX - 10, y: e.clientY - 10, duration: 0.8, ease: "power3.out" });
-        });
+    <!-- CONTACT -->
+    <section id="contact" data-glow="40,160,130">
+      <div class="fc-wrap contact-wrap"><div class="card fc">
+        <div class="sec-kicker">05 Contact</div>
+        <h2 class="sec-title left">Let's Work Together</h2>
+        <p class="sec-sub left" id="contact-blurb"></p>
+        <form class="contact-form" id="contact-form" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <textarea name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+        <div class="pills" id="pills"></div>
+      </div></div>
+    </section>
+  </main>
 
-        // Certificate Carousel Logic updated for fading instead of sliding
-        const certItems = document.querySelectorAll('.cert-carousel-item');
-        let currentCert = 0;
-        function rotateCerts() {
-            // Fade out current
-            const prev = certItems[currentCert];
-            prev.classList.remove('active');
-            
-            // Move index
-            currentCert = (currentCert + 1) % certItems.length;
-            
-            // Fade in next
-            const next = certItems[currentCert];
-            next.classList.add('active');
-        }
-        // Change certificates every 5 seconds for a slow, subtle effect
-        setInterval(rotateCerts, 5000); 
+  <footer>&copy; 2026 Parwez Khan &bull; Press Ctrl+K to Shell &bull; </footer>
 
-        let scene, camera, renderer, starGeo, stars;
-        function initThree() {
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-            camera.position.z = 1;
-            camera.rotation.x = Math.PI/2;
+  <!-- Project modal -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="tagline" id="pm-tag"></div><h3 id="pm-title"></h3></div>
+        <button class="x" type="button" data-close>ESC</button>
+      </div>
+      <p id="pm-desc" class="pm-desc"></p>
+      <div class="pm-arch"><div class="pm-arch-lbl">ARCHITECTURE &amp; HIGHLIGHTS</div><div id="pm-arch"></div></div>
+      <a id="pm-link" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open GitHub Repository &rarr;</a>
+    </div>
+  </div>
 
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            document.getElementById('canvas-container').appendChild(renderer.domElement);
+  <!-- Certificate lightbox -->
+  <div class="modal" id="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <div class="cert-lightbox">
+      <button class="x" type="button" data-close>Close (ESC)</button>
+      <img id="cert-modal-img" src="" alt="Certificate" />
+    </div>
+  </div>
 
-            starGeo = new THREE.BufferGeometry();
-            const count = 3000;
-            const positions = new Float32Array(count * 3);
-            for(let i=0; i<count*3; i+=3) {
-                positions[i] = Math.random() * 600 - 300;
-                positions[i+1] = Math.random() * 600 - 300;
-                positions[i+2] = Math.random() * 600 - 300;
-            }
-            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            let starMaterial = new THREE.PointsMaterial({ color: 0x00ff95, size: 0.7, transparent: true, opacity: 0.6 });
-            stars = new THREE.Points(starGeo, starMaterial);
-            scene.add(stars);
-        }
+  <!-- Spell console -->
+  <div class="modal" id="cast-modal" role="dialog" aria-modal="true" aria-label="Spell console">
+    <div class="modal-box">
+      <div class="modal-head"><span class="tagline">PARWEZ_KHAN // CONSOLE</span><button class="x" type="button" data-close>ESC</button></div>
+      <div class="term-log" id="term-log"></div>
+      <div class="term-row"><span>wand@castle:~$</span><input id="term-input" type="text" placeholder="Try: help, lumos, patronum, accio projects" autocomplete="off" /></div>
+    </div>
+  </div>
 
-        function animateThree() {
-            requestAnimationFrame(animateThree);
-            const positions = starGeo.attributes.position.array;
-            for(let i=1; i<positions.length; i+=3) {
-                positions[i] -= 0.9;
-                if(positions[i] < -300) positions[i] = 300;
-            }
-            starGeo.attributes.position.needsUpdate = true;
-            renderer.render(scene, camera);
-        }
-
-        function initAnimations() {
-            gsap.registerPlugin(ScrollTrigger);
-            const headings = document.querySelectorAll('.animate-line');
-            headings.forEach(element => {
-                const text = element.innerText;
-                element.innerHTML = '';
-                [...text].forEach(char => {
-                    const span = document.createElement('span');
-                    span.innerText = char === ' ' ? '\u00A0' : char;
-                    span.style.display = 'inline-block';
-                    span.style.opacity = '0';
-                    element.appendChild(span);
-                });
-                gsap.to(element.querySelectorAll('span'), {
-                    scrollTrigger: { trigger: element, start: "top 90%" },
-                    opacity: 1, y: 0, stagger: 0.02, duration: 1, ease: "power4.out", startAt: { y: 20 }
-                });
-            });
-        }
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        initThree();
-        animateThree();
-        window.onload = initAnimations;
-    </script>
+  <script src="vendor/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
