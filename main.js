@@ -70,7 +70,7 @@
       g.clearRect(0, 0, w, h);
       cells = cells.filter(function (c) {
         c.l -= 0.012; if (c.l <= 0) return false;
-        g.fillStyle = 'rgba(138,63,252,' + (c.a * Math.sin(c.l * Math.PI)).toFixed(3) + ')';
+        g.fillStyle = 'rgba(229,229,229,' + (c.a * Math.sin(c.l * Math.PI)).toFixed(3) + ')';
         g.fillRect(c.x + 1, c.y + 1, S - 1, S - 1); return true;
       });
     })(0);
