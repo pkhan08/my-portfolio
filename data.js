@@ -42,6 +42,8 @@ const PORTFOLIO = {
     { label: 'JAV', name: 'Java',          desc: 'OOP architecture, DSA & Android mobile apps.', projects: [] },
     { label: 'JS',  name: 'JavaScript',    desc: 'Interactive web UIs, Three.js & DOM craft.', projects: ["Log Guard"] },
     { label: 'AND', name: 'Android Studio',       desc: 'Native Java mobile apps in Android Studio.', projects: [] },
+    { label: 'WEB', name: 'HTML / CSS', desc: 'Semantic markup, responsive layouts & browser interfaces.', projects: ["Seating Plan Creator"] },
+    { label: 'RJS', name: 'React', desc: 'Component-based user interfaces with React and Vite.', projects: ["Grand Indian Hospital Services"] },
   ],
 
   experience: [
