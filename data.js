@@ -154,7 +154,7 @@ const PORTFOLIO = {
     links: [
       { name: 'GitHub', url: 'https://github.com/pkhan08' },
       { name: 'LinkedIn', url: 'https://www.linkedin.com/in/parwez-khan-b43a68373/' },
-      { name: 'LeetCode', url: 'https://leetcode.com/u/pkhan08/' },
+      { name: 'CodePen', url: 'https://codepen.io/pkhan08' },
       { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/pk08parwez' },
       { name: 'Discord', label: 'pkhan08', url: 'https://discord.com/users/pkhan08' },
     ],
