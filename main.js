@@ -97,30 +97,17 @@
     c.setAttribute('aria-label', 'View GitHub projects related to ' + s.name);
     c.style.setProperty('--d', (i % 5) * 0.06 + 's');
     function showSkillProjects() {
-      var n = s.name.toLowerCase();
       var related = D.projects.filter(function (p) {
-        var hay = (p.title + ' ' + p.tag + ' ' + p.summary + ' ' + p.arch).toLowerCase();
-        var keys = {
-          'python': ['python'], 'ai / llms': ['python'], 'pandas': ['python'], 'scikit-learn': ['python'],
-          'power bi': ['retailsync'], 'sql': ['retailsync'], 'postgresql': ['retailsync'],
-          'mongodb': ['retailsync'], 'aws cloud': ['eventbridge'], 'ec2 / iam': ['eventbridge'],
-          'eventbridge': ['eventbridge'], 'docker': ['log guard', 'retailsync'],
-          'azure': ['eventbridge'], 'linux': ['log guard'], 'git & ci': ['log guard', 'retailsync'],
-          'flask / api': ['log guard'], 'java': ['retailsync'], 'javascript': ['retailsync'],
-          'android studio': ['retailsync']
-        };
-        var wanted = keys[n] || [];
-        return wanted.some(function (k) { return hay.indexOf(k) !== -1; });
+        return Array.isArray(s.projects) && s.projects.indexOf(p.title) !== -1;
       });
-      if (!related.length) related = D.projects;
-      $('#pm-title').textContent = 'Projects related to ' + s.name;
-      $('#pm-tag').textContent = 'GITHUB PROJECTS';
-      $('#pm-desc').innerHTML = related.map(function (p, idx) {
+      $('#pm-title').textContent = 'GitHub projects related to ' + s.name;
+      $('#pm-tag').textContent = 'MATCHED REPOSITORIES';
+      $('#pm-desc').innerHTML = related.length ? related.map(function (p, idx) {
         return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>' +
           (idx + 1) + '. ' + esc(p.title) + '</strong><p style="margin:6px 0;color:var(--muted)">' +
           esc(p.summary) + '</p><a href="' + esc(p.repo) +
           '" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></div>';
-      }).join('');
+      }).join('') : '<p>No directly matched project is currently listed for this skill. See the GitHub profile for other repositories.</p>';
       $('.arch').hidden = true; $('#pm-link').hidden = true;
       openModal('#project-modal');
     }
