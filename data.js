@@ -67,11 +67,11 @@ const PORTFOLIO = {
 
   projects: [
     {
-      title: 'FleetMonitor',
-      tag: 'Python • PostgreSQL • MongoDB',
-      summary: 'Hybrid fleet-management DBMS pairing PostgreSQL ACID transactions with high-volume MongoDB GPS telemetry.',
-      arch: 'Uses PostgreSQL as the relational source of truth (vehicles, drivers, routes, schedules, maintenance work orders, alerts) paired with MongoDB for high-frequency GPS logs, EXPLAIN (ANALYZE, BUFFERS) index tuning, and pessimistic/optimistic locking.',
-      repo: 'https://github.com/pkhan08/FleetMonitor',
+      title: 'EventBridge Archive & Replay',
+      tag: 'Amazon EventBridge • AWS Lambda • S3 • IAM',
+      summary: 'Event-driven AWS pipeline demonstrating custom event buses, archiving, filtering, and deterministic replay.',
+      arch: 'Captures domain events on a Custom EventBridge Bus, persists snapshots into an Event Archive + S3, processes payloads via AWS Lambda under least-privilege IAM roles, and distinguishes live vs replayed events.',
+      repo: 'https://github.com/pkhan08/aws-eventbridge-event-replay',
     },
     {
       title: 'RetailSync',
@@ -81,32 +81,11 @@ const PORTFOLIO = {
       repo: 'https://github.com/pkhan08/retail-sync',
     },
     {
-      title: 'EventBridge Archive & Replay',
-      tag: 'Amazon EventBridge • AWS Lambda • S3 • IAM',
-      summary: 'Event-driven AWS pipeline demonstrating custom event buses, archiving, filtering, and deterministic replay.',
-      arch: 'Captures domain events on a Custom EventBridge Bus, persists snapshots into an Event Archive + S3, processes payloads via AWS Lambda under least-privilege IAM roles, and distinguishes live vs replayed events.',
-      repo: 'https://github.com/pkhan08/aws-eventbridge-event-replay',
-    },
-    {
-      title: 'Binance Guard Agent',
-      tag: 'Python • ccxt • Autonomous Safety Agent',
-      summary: 'Automated financial safety audit agent for Binance API integrations (~1.15ms avg check, 8,695/10,000 SALS).',
-      arch: 'Intercepts exchange execution calls to detect insufficient balances, anomalous sizing, and leaked API credential patterns before trades hit the wire.',
-      repo: 'https://github.com/pkhan08/binance-guard-agent',
-    },
-    {
-      title: 'B2B Marketplace Crawler',
-      tag: 'Python • Data Engineering • Web Scraping',
-      summary: 'High-scale automated B2B marketplace scraping and structured data collection pipeline.',
-      arch: 'Extracts, normalizes, and structures multi-category industrial machinery, electronics, and textile product catalogs from B2B marketplaces.',
-      repo: 'https://github.com/pkhan08/data-engineering-challenge',
-    },
-    {
-      title: 'Python AI Assistant',
-      tag: 'Python • ChatGPT Voice • Local LLM',
-      summary: 'Neural scripts, voice-interactive ChatGPT integration, and local LLM automation agents.',
-      arch: 'Combines speech-to-text, LLM reasoning, and system automation commands for hands-free developer workflows.',
-      repo: 'https://github.com/pkhan08/python-AI',
+      title: 'Log Guard',
+      tag: 'Python • Flask • Linux • Grafana',
+      summary: 'Linux log monitoring and alerting project with a dashboard for tracking system and application logs.',
+      arch: 'Uses shell-based log collection and a Flask/Grafana monitoring workflow to surface log activity and operational signals.',
+      repo: 'https://github.com/pkhan08/LogGuard-Dashboard',
     },
   ],
 
