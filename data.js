@@ -19,12 +19,12 @@ const PORTFOLIO = {
     { v: 21, s: '+', l: 'Public Repos' },
     { v: 2, s: '', l: 'Internships' },
     { v: 24, s: '', l: 'Skills' },
-    { v: 8, s: '', l: 'Projects' },
+    { v: 9, s: '', l: 'Projects' },
   ],
 
   skills: [
-    { label: 'PY',  name: 'Python',        desc: 'Automation agents, data crawlers & AI backends.', projects: ["EventBridge Archive & Replay","RetailSync","Log Guard","Breast Cancer Classification API","Data Engineering Challenge — B2B Marketplace Crawler"] },
-    { label: 'AI',  name: 'AI / LLMs',     desc: 'Voice AI, local LLM agents & predictive models.', projects: ["Breast Cancer Classification API"] },
+    { label: 'PY',  name: 'Python',        desc: 'Automation agents, data crawlers & AI backends.', projects: ["EventBridge Archive & Replay","RetailSync","Log Guard","Breast Cancer Classification API","Data Engineering Challenge — B2B Marketplace Crawler","Python Mini Projects Collection","Python Voice AI Assistant"] },
+    { label: 'AI',  name: 'AI / LLMs',     desc: 'Voice AI, local LLM agents & predictive models.', projects: ["Breast Cancer Classification API","Python Voice AI Assistant"] },
     { label: 'PD',  name: 'Pandas',        desc: 'Wrangling complex datasets into clean ML pipelines.', projects: ["Data Engineering Challenge — B2B Marketplace Crawler"] },
     { label: 'SK',  name: 'scikit-learn',  desc: 'Training, tuning & evaluating ML models.', projects: ["Breast Cancer Classification API"] },
     { label: 'BI',  name: 'Power BI',      desc: 'Turning raw RFM metrics into visual dashboards.', projects: [] },
@@ -33,7 +33,7 @@ const PORTFOLIO = {
     { label: 'EC2', name: 'EC2 / IAM',     desc: 'Scalable cloud compute & least-privilege security.', projects: ["EventBridge Archive & Replay"] },
     { label: 'DCK', name: 'Docker',        desc: 'Containerized deployments across dev & prod.', projects: [] },
     { label: 'AZR', name: 'Azure',         desc: 'Multi-cloud services & enterprise workflows.', projects: [] },
-    { label: 'LNX', name: 'Linux',         desc: 'SSH workflows, shell scripting & server ops.', projects: ["Log Guard"] },
+    { label: 'LNX', name: 'Linux',         desc: 'SSH workflows, shell scripting & server ops.', projects: ["Log Guard","Grand Indian Hospital Services","Seating Plan Creator"] },
     { label: 'GIT', name: 'Git & CI',      desc: 'CI/CD pipelines, clean commits & automated checks.', projects: [] },
     { label: 'PG',  name: 'PostgreSQL',    desc: 'ACID transactions, locking & relational truth.', projects: ["RetailSync"] },
     { label: 'MDB', name: 'MongoDB',       desc: 'High-volume GPS telemetry & document stores.', projects: ["RetailSync"] },
@@ -102,6 +102,38 @@ const PORTFOLIO = {
       arch: 'The project brief covers crawler or scraper implementation, selecting meaningful product categories, respectful collection practices, structured JSON/CSV output, and exploratory analysis of product attributes, price ranges, keywords, supplier regions, anomalies, and data quality. The README describes the challenge requirements; implementation details should be verified in the repository code.',
       repo: 'https://github.com/pkhan08/data-engineering-challenge',
       skills: ['Python', 'Pandas', 'SQL']
+    },
+    {
+      title: 'Python Mini Projects Collection',
+      tag: 'Python • Games • Algorithms • Automation',
+      summary: 'A beginner-friendly collection of Python exercises including Mad Libs, number guessing, Hangman, Minesweeper, Tic-Tac-Toe, Sudoku solving, binary search, image processing, and Markov text generation.',
+      arch: 'The repository groups independent Python scripts and small projects that demonstrate input handling, conditionals, loops, search algorithms, game logic, file and image processing, and basic text generation.',
+      repo: 'https://github.com/pkhan08/Python-projects---Madlibs',
+      skills: ['Python']
+    },
+    {
+      title: 'Grand Indian Hospital Services',
+      tag: 'React • Vite • JavaScript • Tailwind CSS',
+      summary: 'A responsive hospital website intended to present medical services, doctor information, and appointment booking.',
+      arch: 'The repository contains a React 19 application built with Vite, React Router, Tailwind CSS 4, and Lucide icons. GitHub Pages deployment is configured through a GitHub Actions workflow.',
+      repo: 'https://github.com/pkhan08/grand_indian_hospital_services',
+      skills: ['JavaScript', 'React']
+    },
+    {
+      title: 'Seating Plan Creator',
+      tag: 'HTML • CSS • JavaScript • Browser Storage',
+      summary: 'A browser-based classroom seating chart builder with student lists, configurable rows and columns, sorting, seat swaps, blocked seats, image uploads, and export options.',
+      arch: 'The standalone HTML application supports CSV input, saved plans in browser storage, JSON data import/export, and PNG export. A GitHub Pages workflow publishes the existing nested index.html.',
+      repo: 'https://github.com/pkhan08/seating-arrangment-plan',
+      skills: ['JavaScript', 'HTML / CSS']
+    },
+    {
+      title: 'Python Voice AI Assistant',
+      tag: 'Python • Speech Recognition • OpenAI API • Text-to-Speech',
+      summary: 'A desktop voice assistant prototype that listens to spoken input, sends conversation context to an OpenAI chat model, and reads responses aloud.',
+      arch: 'The current project uses SpeechRecognition, PyAudioWPatch, gTTS, playsound3, pygame, and the legacy OpenAI ChatCompletion interface. It is a local microphone/audio application rather than a web server; it needs a valid API key and a compatible desktop audio environment.',
+      repo: 'https://github.com/pkhan08/python-AI',
+      skills: ['Python', 'AI / LLMs']
     },
   ],
 
